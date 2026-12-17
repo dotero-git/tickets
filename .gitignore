@@ -44,3 +44,5 @@ __screenshots__/
 Thumbs.db
 
 comandos.txt
+
+src/environments/environment.ts
