@@ -1,7 +1,7 @@
 {
   "configVersion": 1,
-  "timestamp": 1797522282052,
-  "index": "https://dotero-git.github.io/tickets/index.html",
+  "timestamp": 1798192890863,
+  "index": "https://github.com/dotero-git/tickets.git/index.html",
   "assetGroups": [
     {
       "name": "app",
@@ -11,8 +11,9 @@
         "ignoreVary": true
       },
       "urls": [
-        "https://dotero-git.github.io/tickets/index.html",
-        "https://dotero-git.github.io/tickets/main-O3SF2AXU.js"
+        "https://github.com/dotero-git/tickets.git/favicon.ico",
+        "https://github.com/dotero-git/tickets.git/index.html",
+        "https://github.com/dotero-git/tickets.git/main-7REMR6DH.js"
       ],
       "patterns": []
     },
@@ -23,14 +24,18 @@
       "cacheQueryOptions": {
         "ignoreVary": true
       },
-      "urls": [],
+      "urls": [
+        "https://github.com/dotero-git/tickets.git/img/ticket.jpg"
+      ],
       "patterns": []
     }
   ],
   "dataGroups": [],
   "hashTable": {
-    "https://dotero-git.github.io/tickets/index.html": "388eba5692d1f5f3286c45fc02740c526d9750a4",
-    "https://dotero-git.github.io/tickets/main-O3SF2AXU.js": "24580989cf9dfe0e19ee8a1b4eb91efe54b63e8d"
+    "https://github.com/dotero-git/tickets.git/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "https://github.com/dotero-git/tickets.git/img/ticket.jpg": "90033238bf94060cd46b0d81b81dd4800cf73214",
+    "https://github.com/dotero-git/tickets.git/index.html": "c4a5845c39cfc8df272949ed038cdff2bd2a910b",
+    "https://github.com/dotero-git/tickets.git/main-7REMR6DH.js": "d5a01a97ceb8f6122678047e750f255d01557869"
   },
   "navigationUrls": [
     {
