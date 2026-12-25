@@ -1,7 +1,7 @@
 {
   "configVersion": 1,
-  "timestamp": 1798193671817,
-  "index": "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/index.html",
+  "timestamp": 1798193924457,
+  "index": "/tickets/index.html",
   "assetGroups": [
     {
       "name": "app",
@@ -11,9 +11,9 @@
         "ignoreVary": true
       },
       "urls": [
-        "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/favicon.ico",
-        "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/index.html",
-        "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/main-G6T5G47N.js"
+        "/tickets/favicon.ico",
+        "/tickets/index.html",
+        "/tickets/main-G6T5G47N.js"
       ],
       "patterns": []
     },
@@ -25,17 +25,17 @@
         "ignoreVary": true
       },
       "urls": [
-        "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/img/ticket.jpg"
+        "/tickets/img/ticket.jpg"
       ],
       "patterns": []
     }
   ],
   "dataGroups": [],
   "hashTable": {
-    "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
-    "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/img/ticket.jpg": "90033238bf94060cd46b0d81b81dd4800cf73214",
-    "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/index.html": "8e08b4e97595f0f425047b799863910215e0d83d",
-    "C:/Herramientas/PortableGit-2.53.0-64-bit.7z/tickets/main-G6T5G47N.js": "d156aa1ac7fd80b5f1551772f42b8abd87021419"
+    "/tickets/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "/tickets/img/ticket.jpg": "90033238bf94060cd46b0d81b81dd4800cf73214",
+    "/tickets/index.html": "26c14535660b875d443c86f4321465aff0aa247b",
+    "/tickets/main-G6T5G47N.js": "d156aa1ac7fd80b5f1551772f42b8abd87021419"
   },
   "navigationUrls": [
     {
