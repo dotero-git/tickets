@@ -1,0 +1,54 @@
+<div class="gallery">
+    @if (currentPhoto(); as photo) {
+        <div class="carousel-container">
+            <button class="btn-control"
+                type="button" 
+                (click)="prevPhoto()" 
+                [disabled]="currentIndex() === 0">
+            &#8592; 
+            </button>
+
+            <div class="photo-card">
+                <div class="file-item">
+                    <label class="file-label">{{ photo.name }}</label>
+
+                    <div class="file-actions">
+                        <button type="button" class="btn-download" (click)="onDownload(photo.path)">
+                            Descargar
+                        </button>
+                        <button type="button" class="btn-delete" (click)="onDelete(photo.path)">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>    
+                <div class="file-item">
+                    <input class="btn-download" type="file" accept="image/*" (change)="onFileSelected($event)" />  
+                    <button (click)="subirArchivo()" [disabled]="!selectedFile() || isUploading()">
+                          {{ isUploading() ? 'Subiendo...' : 'Subir' }}
+                    </button>                  
+                </div>    
+                @if (uploadSuccess()) {
+                    <p>Archivo subido correctamente.</p>
+                }    
+                @if (errorMessage()) {
+                    <p class="error">{{ errorMessage() }}</p>
+                }                
+                <img class="img-responsive"  [src]="photo.url" [alt]="photo.name" />
+                <p>{{ currentIndex() + 1 }} / {{ photos().length }}</p>
+                
+            </div>
+
+            <button 
+                type="button" 
+                class="btn-control"
+                (click)="nextPhoto()" 
+                [disabled]="currentIndex() >= photos().length - 1">
+                &#8594;
+            </button>
+        </div>
+    } 
+    @else {
+       <p>No hay fotos disponibles.</p>
+    }
+
+</div>        

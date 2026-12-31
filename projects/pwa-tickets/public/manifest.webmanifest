@@ -1,6 +1,6 @@
 {
-  "name": "pwa-tickets",
-  "short_name": "pwa-tickets",
+  "name": "Comprobantes",
+  "short_name": "Comprobantes",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

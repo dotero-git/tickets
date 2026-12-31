@@ -1,0 +1,2 @@
+ng build --configuration production 
+npx angular-cli-ghpages --dir=dist/pwa-tickets/browser

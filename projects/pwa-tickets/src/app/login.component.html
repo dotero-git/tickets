@@ -1,0 +1,54 @@
+<form (submit)="onLogin($event, this.pin())">
+    <div class="pin-container">
+        <div class="radio-pills-group">
+         @for (usuario of usuarios(); track usuario.value) {
+            <label class="radio-pill">
+                <input
+                type="radio"
+                [value]="usuario.value"
+                [formField]="usuarioForm.correo"
+                />
+                <img [src]="usuario.imagen" [alt]="usuario.label" class="mini-avatar" />
+                <span class="pill-label">{{ usuario.label }}</span>
+            </label>
+        }  
+        </div>
+
+        <!-- Cuadrícula del teclado -->
+        <div class="keypad-grid">
+            @for (digit of digits; track digit) {
+            <button 
+                type="button" 
+                class="key-btn" 
+                (click)="addDigit(digit)">
+                {{ digit }}
+            </button>
+            }
+
+            <!-- Fila inferior: Borrar, 0, Confirmar -->
+            <button 
+            type="button" 
+            class="key-btn action-btn" 
+            (click)="deleteLast()"
+            [disabled]="pin().length === 0">
+            ⌫
+            </button>
+
+            <button 
+            type="button" 
+            class="key-btn" 
+            (click)="addDigit('0')">
+            0
+            </button>
+            <button type="submit" [disabled]="loading()">
+                {{ loading() ? 'Iniciando sesión...' : 'Entrar' }}
+            </button>
+
+            @if (errorMessage()) {
+            <p class="error">{{ errorMessage() }}</p>
+            } 
+        </div>
+        <p class="pin-display">{{ maskedPin()}}</p>
+    </div>    
+</form>
+

@@ -19,19 +19,28 @@
             "browser": "projects/pwa-tickets/src/main.ts",
             "tsConfig": "projects/pwa-tickets/tsconfig.app.json",
             "assets": [
+              "projects/pwa-tickets/src/favicon.ico",
+              "projects/pwa-tickets/src/manifest.webmanifest",
               {
-                "glob": "**/*",
-                "input": "public"
+                "glob": "*",
+                "input": "projects/pwa-tickets/src/img",
+                "output": "img"
+              },
+              {
+                "glob": "*",
+                "input": "projects/pwa-tickets/src/css",
+                "output": "css"
               }
             ]
           },
           "configurations": {
             "production": {
+              "baseHref": "/tickets/",
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1Mb",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",

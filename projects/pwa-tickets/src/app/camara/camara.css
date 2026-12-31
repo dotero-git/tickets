@@ -1,0 +1,254 @@
+  .container {
+    max-width: 480px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+  }
+  .camera-box {
+    width: 100%;
+    aspect-ratio: 5 / 8;
+    background: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  video, img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  button {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #3ecf8e;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: #e2e8f0;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .success { 
+    margin-top: 1rem; 
+    padding: 0.75rem; 
+    background: #ecfdf5; 
+    border-radius: 8px; 
+  }
+
+.gasto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  padding: 4px 15px 10px 15px;
+  background-color: #f8fafc; /* Fondo gris azulado muy claro */
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+/* Etiqueta y campo en la misma línea con columnas alineadas */
+.campo {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+/* En campos altos, la etiqueta queda mejor arriba */
+.campo-top {
+  align-items: start;
+}
+
+.campo-top label {
+  padding-top: 10px;
+}
+
+.campo label {
+  font-weight: 500;
+  color: #1f2937;
+  text-align: left;
+  margin-left: 10px;
+}
+
+
+.control-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+input,
+textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #111827;
+  background: #fff;
+}
+
+textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.error { 
+  color: #dc2626; 
+  margin-top: 1rem; }
+
+.camera-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  margin-top: 8px;
+}
+.btn-camera-activate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn-camera-activate:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+}
+
+.btn-camera-activate:active {
+  transform: scale(0.93);
+}
+.slot-left {
+  justify-self: end;
+  padding-right: 28px; /* Separación respecto al botón de disparo */
+}
+
+/* Botón cancelar circular con icono */
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-cancel:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.btn-cancel:active {
+  transform: scale(0.92);
+}
+
+/* Disparador (mismo estilo anterior) */
+.btn-shutter-light {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 4px solid #2563eb;
+  box-shadow: inset 0 0 0 3px #ffffff, 0 4px 10px rgba(37, 99, 235, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease;
+}
+
+.btn-shutter-light:active {
+  transform: scale(0.92);
+}
+/* Botón repetir (secundario, neutro/ámbar al pasar el ratón) */
+.btn-repeat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-repeat:hover {
+  background-color: #fef3c7;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.btn-repeat:active {
+  transform: scale(0.92);
+}
+
+/* Botón guardar en la nube (acción principal en verde esmeralda) */
+.btn-cloud-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn-cloud-save:hover {
+  background-color: #059669;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
+}
+
+.btn-cloud-save:active {
+  transform: scale(0.93);
+}
+
+.btn-cloud-save:disabled {
+  background-color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+

@@ -1,0 +1,93 @@
+    .container {
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 1rem;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111827;
+      color: #fff;
+      z-index: 20;
+    }
+
+    .menu-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Cada botón tiene su propio contenedor relativo */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .menu-btn {
+      background: #1f2937;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background: #374151;
+    }
+
+    /* Estilo base de los menús desplegables */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      min-width: 180px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      list-style: none;
+      padding: 6px 0;
+      z-index: 100;
+    }
+
+    /* Alineación específica para no salirse de la pantalla */
+    .dropdown-left .dropdown-menu {
+      left: 0;
+    }
+
+    .dropdown-right .dropdown-menu {
+      right: 0;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #111827;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background: #f3f4f6;
+    }
+  

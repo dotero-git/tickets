@@ -1,0 +1,148 @@
+<div class="form" [hidden]="camaraActiva() || fotoPreview()">
+  <form novalidate class="gasto-form">
+      @if (fotoForm.descripcion().touched() && fotoForm.descripcion().invalid()) {
+        @for (error of fotoForm.descripcion().errors(); track error.kind) {
+          <small class="error">{{ error.message }}</small>
+        }
+      }
+
+      <div class="campo">
+        <label for="fecha">Fecha:</label>
+        <div class="control-wrapper">
+          <input id="fecha" type="date" [formField]="fotoForm.fecha" />
+
+          @if (fotoForm.fecha().touched() && fotoForm.fecha().invalid()) {
+            @for (error of fotoForm.fecha().errors(); track error.kind) {
+              <small class="error">{{ error.message }}</small>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="campo campo-top">
+        <label for="descripcion">Descripción:</label>
+        <div class="control-wrapper">
+          <textarea
+            id="descripcion"
+            rows="2"
+            [formField]="fotoForm.descripcion"
+            placeholder="[Descripción gasto]"
+          ></textarea>
+
+        </div>
+      </div>
+
+      <!-- Vista previa del nombre de archivo generado -->
+      @if (nombreArchivoPreview() && devMode) {
+        <p class="preview-nombre">
+          Nombre resultante: <strong>{{ nombreArchivoPreview() }}.jpg</strong>
+        </p>
+      }
+  </form>
+</div>
+  <div class="camera-box" 
+      [style.display]="(!camaraActiva() && !fotoPreview()) ? 'none' : 'block'">="">
+    <video
+      #videoElement
+      autoplay
+      playsinline
+      [hidden]="!camaraActiva() || fotoPreview()" >
+    </video>
+
+    @if (fotoPreview()) {
+      <img [src]="fotoPreview()" alt="Vista previa de captura" />
+    }
+ 
+    <canvas #canvasElement hidden></canvas>
+  </div>
+
+<div class="camera-controls">
+ <div class="slot-left">
+    @if (camaraActiva() && !fotoPreview()) {
+      <button type="button" class="btn-cancel" aria-label="Cancelar" (click)="detenerCamara()">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M18 6L6 18M6 6l12 12"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    }  
+    @if (fotoPreview()) {
+      <button type="button" class="btn-repeat" aria-label="Repetir foto" title="Repetir foto"
+           (click)="descartarFoto()" [disabled]="subiendo()">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path
+              d="M3 12a9 9 0 1 0 3-6.7L3 8"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M3 3v5h5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+    }
+  </div>
+
+  @if (!camaraActiva() && !fotoPreview()) {
+    <button type="button" class="btn-camera-activate" aria-label="Activar cámara" (click)="iniciarCamara()">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+      <path
+        d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2" />
+    </svg>
+  </button>
+  }
+
+  @if (camaraActiva() && !fotoPreview()) {
+    <button type="button" class="btn-shutter-light" aria-label="Hacer foto" (click)="tomarFoto()"></button>    
+  }
+  @if (fotoPreview()) {
+    <button type="button" class="btn-cloud-save" aria-label="Guardar en la nube" title="Guardar en la nube"
+            (click)="subirFoto()">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+        <path
+          d="M7 18a4.6 4.4 0 0 1-.9-8.7A5.5 5.5 0 0 1 16.8 8 4.5 4.5 0 0 1 17.5 18H16"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 12v9m0-9-3 3m3-3 3 3"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  }
+  <div class="slot-right"></div>
+        
+</div>
+
+{{ subiendo() ? 'Subiendo...' : '' }}
+
+@if (errorMsg()) {
+  <p class="error">{{ errorMsg() }}</p>
+}
+
+@if (urlSubida()) {
+  <div class="success">
+    <p>Foto guardada correctamente:</p>
+  </div>
+}
