@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798710655067,
+  "timestamp": 1798715532142,
   "index": "/tickets/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,8 @@
       "urls": [
         "/tickets/favicon.ico",
         "/tickets/index.html",
-        "/tickets/main-KRLHSP27.js"
+        "/tickets/main-3NE2Z2IH.js",
+        "/tickets/manifest.webmanifest"
       ],
       "patterns": []
     },
@@ -38,8 +39,9 @@
     "/tickets/img/User_01_16.png": "cdb87caf1c4395454e8167de2fb0a87321d952fe",
     "/tickets/img/User_02_16.png": "1f22043c618eef9a3f631da8629275fc0b9e8554",
     "/tickets/img/ticket.jpg": "90033238bf94060cd46b0d81b81dd4800cf73214",
-    "/tickets/index.html": "67f8ab68dcd19f1548a8fd647f9c5fee280e3669",
-    "/tickets/main-KRLHSP27.js": "ae28e2b43a154ad508060ae1660557c6c1252a68"
+    "/tickets/index.html": "0692a89fde916378206a0a48797dd651755b8672",
+    "/tickets/main-3NE2Z2IH.js": "2bfd8dc7268d1084aab864d5a189e68182192ebc",
+    "/tickets/manifest.webmanifest": "9d92a6f142a4c781b5f03e1769f1f0d6eadce192"
   },
   "navigationUrls": [
     {
